@@ -76,5 +76,3 @@ BillSnap is a cross-platform mobile application designed to help users take cont
 ## 🔐 Security Note
 This project utilizes **Row Level Security (RLS)** in Supabase. A user can only fetch, insert, update, or delete bills that contain their specific `user_id`. Image bucket access relies on authenticated tokens.
 
----
-*Developed by Prachi*
