@@ -47,7 +47,7 @@ class AnalyticsScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          NumberFormat.currency(symbol: '\$').format(totalSpentAllTime),
+                          NumberFormat.currency(symbol: '₹').format(totalSpentAllTime),
                           style: theme.textTheme.headlineLarge?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: theme.colorScheme.onPrimaryContainer,
@@ -169,7 +169,7 @@ class AnalyticsScreen extends ConsumerWidget {
           ),
           title: Text(entry.key, style: const TextStyle(fontWeight: FontWeight.bold)),
           trailing: Text(
-            NumberFormat.currency(symbol: '\$').format(entry.value),
+            NumberFormat.currency(symbol: '₹').format(entry.value),
             style: theme.textTheme.titleMedium,
           ),
         );

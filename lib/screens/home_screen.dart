@@ -99,7 +99,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              '\$${totalPendingAmount.toStringAsFixed(2)}',
+                              '₹${totalPendingAmount.toStringAsFixed(2)}',
                               style: theme.textTheme.headlineLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: theme.colorScheme.onPrimaryContainer,

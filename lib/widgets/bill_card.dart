@@ -108,7 +108,7 @@ class BillCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    NumberFormat.currency(symbol: '\$').format(bill.amount),
+                    NumberFormat.currency(symbol: '₹').format(bill.amount),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),

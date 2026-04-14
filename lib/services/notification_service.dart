@@ -1,8 +1,8 @@
+import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import '../models/bill_model.dart';
-import 'dart:io';
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -17,6 +17,9 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
 
   Future<void> init() async {
+    // Local notifications are not supported on web
+    if (kIsWeb) return;
+
     tz.initializeTimeZones();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
@@ -42,33 +45,43 @@ class NotificationService {
   }
 
   Future<void> requestPermissions() async {
-    if (Platform.isIOS) {
-      await _notificationsPlugin
-          .resolvePlatformSpecificImplementation<
-              IOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(
-            alert: true,
-            badge: true,
-            sound: true,
-          );
-    } else if (Platform.isAndroid) {
-      final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
+    // Local notifications are not supported on web
+    if (kIsWeb) return;
+
+    // Use a try-catch to gracefully handle unsupported platforms
+    try {
+      final androidImplementation =
           _notificationsPlugin.resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>();
+      if (androidImplementation != null) {
+        await androidImplementation.requestNotificationsPermission();
+        return;
+      }
 
-      await androidImplementation?.requestNotificationsPermission();
+      final iosImplementation =
+          _notificationsPlugin.resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin>();
+      if (iosImplementation != null) {
+        await iosImplementation.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+      }
+    } catch (e) {
+      debugPrint('NotificationService: Could not request permissions: $e');
     }
   }
 
   Future<void> scheduleBillReminder(Bill bill) async {
+    if (kIsWeb) return;
     if (bill.id == null || bill.isPaid) return;
 
     // Schedule for 24 hours before due date at 9:00 AM
     final scheduledDate = bill.dueDate.subtract(const Duration(days: 1));
     var scheduledTime = DateTime(scheduledDate.year, scheduledDate.month, scheduledDate.day, 9, 0);
 
-    // If the scheduled time is already in the past, we could schedule it for "now" or skip.
-    // For simplicity, we just skip scheduling if the due date is too close.
+    // If the scheduled time is already in the past, skip scheduling
     if (scheduledTime.isBefore(DateTime.now())) return;
 
     final tz.TZDateTime tzScheduledTime = tz.TZDateTime.from(scheduledTime, tz.local);
@@ -78,7 +91,7 @@ class NotificationService {
     await _notificationsPlugin.zonedSchedule(
       notificationId,
       'Bill Reminder: ${bill.name}',
-      'Friendly reminder to pay your ${bill.name} bill of \$${bill.amount.toStringAsFixed(2)} by tomorrow.',
+      'Friendly reminder to pay your ${bill.name} bill of ₹${bill.amount.toStringAsFixed(2)} by tomorrow.',
       tzScheduledTime,
       const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -103,6 +116,7 @@ class NotificationService {
   }
 
   Future<void> cancelReminder(String billId) async {
+    if (kIsWeb) return;
     await _notificationsPlugin.cancel(billId.hashCode);
   }
 }

@@ -1,0 +1,17 @@
+# Build
+build/
+.dart_tool/
+.packages
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flutter/Dart
+.flutter-plugins
+.flutter-plugins-dependencies
