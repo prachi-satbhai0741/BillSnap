@@ -1,78 +1,105 @@
-<h1 align="center">
-  <img src="assets/icons/app_icon.png" width="120" alt="BillSnap Logo"><br>
-  BillSnap
-</h1>
+<div align="center">
 
-<p align="center">
-  <strong>A premium, modern bill tracking application built with Flutter & Supabase.</strong>
-</p>
+<img src="assets/icons/app_icon.png" alt="BillSnap Logo" width="120" height="120" />
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/Riverpod-000000?style=for-the-badge&logo=dart&logoColor=white" alt="Riverpod">
-</p>
+# BillSnap
+
+**A cross-platform bill reminder and expense tracking application.**
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Node.js](https://img.shields.io/badge/Node.js-20.x-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
+
+</div>
 
 ---
 
-## 📖 What is BillSnap?
+## Overview
 
-BillSnap is a cross-platform mobile application designed to help users take control of their recurring expenses. It features an intuitive, glassmorphism-inspired UI that clearly separates upcoming payments, tracks historical expenses, and provides beautiful local push notifications so you never miss a due date.
+BillSnap is a cross-platform mobile application that helps users manage recurring expenses. It provides a glassmorphism-inspired UI that separates upcoming payments from completed ones, schedules local push notifications 24 hours before every due date, and supports receipt photo attachments for each bill.
 
-## 🚀 Key Features
+The backend is a custom REST API built with Node.js, Express, and PostgreSQL — designed to be self-hosted via Docker and extensible toward AI/ML features such as spend prediction and smart categorization.
 
-* **Visual Categorization:** Immediately understand where your money is going via interactive pie charts powered by `fl_chart`.
-* **Smart Organization:** The Home Screen intelligently isolates pending bills while completed transactions are safely stored in the Archive.
-* **Photo Attachments:** Snap photos of physical receipts and attach them securely to your digital ledger via **Supabase Storage**.
-* **Local Notifications:** Set-and-forget logic that automatically alerts your device 24 hours before a payment is due, even if the app is closed.
-* **Beautiful Native UI:** Smooth list animations using `flutter_animate`, adaptive Dark Mode, and premium visual components.
+> Built as a portfolio project by [@prachi-satbhai0741](https://github.com/prachi-satbhai0741). Contributions, issues, and feature suggestions are welcome.
 
-## 🛠 Tech Stack
+---
 
-* **Framework:** [Flutter](https://flutter.dev/) (Multi-platform capable)
-* **State Management:** [Riverpod](https://riverpod.dev/) (`AsyncNotifier` pattern)
-* **Backend as a Service:** [Supabase](https://supabase.com/) (PostgreSQL & Object Storage)
-* **Visuals:** `fl_chart` for data rendering, `flutter_animate` for UI stagger effects.
+## Features
 
-## ⚙️ Getting Started
+| Feature | Description |
+|---|---|
+| Visual Categorization | Interactive pie charts show a breakdown of spending by category |
+| Smart Archive | Pending bills on home screen; completed payments moved to a separate archive |
+| Photo Receipts | Photograph physical receipts and attach them to any bill entry |
+| Local Notifications | Device alerts scheduled 24 hours before a payment is due |
+| Dark Mode | Adaptive dark and light theming with glassmorphism UI components |
+| JWT Authentication | Stateless auth — every user can only access their own data |
+| Docker Ready | Entire backend stack starts with a single `docker compose up` |
 
-### Prerequisites
-* Flutter SDK (3.x +)
-* A [Supabase](https://supabase.com/) Project
+---
 
-### Installation
+## Tech Stack
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/YOUR_GITHUB_USERNAME/BillSnap.git
-   cd BillSnap
-   ```
+**Frontend** — Flutter 3.x, Riverpod, Dio, fl_chart, flutter_animate, flutter_local_notifications
 
-2. **Install Dependencies**
-   ```bash
-   flutter pub get
-   ```
+**Backend** — Node.js 20, Express, PostgreSQL 16, Prisma ORM, JWT + bcrypt, Multer, Docker
 
-3. **Database Configuration**
-   - Head over to your Supabase project's SQL Editor.
-   - You must run the SQL structures to create the tables, buckets, and Row Level Security (RLS) policies.
-   - *Example scripts for table generation are located in your local project tracker.*
+---
 
-4. **Environment Setup**
-   - Open `lib/utils/constants.dart`.
-   - Replace the placeholders with your actual Supabase Project URL and Anon Key.
-   ```dart
-   class AppConstants {
-     static const String supabaseUrl = 'https://your-project.supabase.co';
-     static const String supabaseAnonKey = 'eyJh...';
-   }
-   ```
+## Quick Start
 
-5. **Run the App**
-   ```bash
-   flutter run
-   ```
+```bash
+# 1. Clone
+git clone https://github.com/prachi-satbhai0741/BillSnap.git
+cd BillSnap
 
-## 🔐 Security Note
-This project utilizes **Row Level Security (RLS)** in Supabase. A user can only fetch, insert, update, or delete bills that contain their specific `user_id`. Image bucket access relies on authenticated tokens.
+# 2. Start backend
+cd backend
+cp .env.example .env
+docker compose up -d
+docker compose exec api npx prisma migrate deploy
 
+# 3. Run the app
+cd ..
+flutter pub get
+flutter run
+```
+
+For a full walkthrough including device-specific configuration and troubleshooting, see [docs/SETUP.md](docs/SETUP.md).
+
+---
+
+## Documentation
+
+| Document | Description |
+|---|---|
+| [docs/SETUP.md](docs/SETUP.md) | Full local setup guide, beginner-friendly |
+| [docs/API.md](docs/API.md) | Complete API reference with request/response examples |
+| [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) | Annotated breakdown of every folder and file |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute — setup, branches, commits, PR process |
+| [ROADMAP.md](ROADMAP.md) | Planned features for v1.1, v2.0 (AI/ML), and v2.1 (Cloud) |
+| [CHANGELOG.md](CHANGELOG.md) | Version history |
+| [SECURITY.md](SECURITY.md) | How to report vulnerabilities |
+
+---
+
+## Contributing
+
+Contributions of all kinds are welcome — bug fixes, features, documentation, and design feedback. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+To find a good starting point, browse [good first issues](https://github.com/prachi-satbhai0741/BillSnap/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
+---
+
+## License
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+Built by <a href="https://github.com/prachi-satbhai0741">Prachi Satbhai</a>
+</div>
